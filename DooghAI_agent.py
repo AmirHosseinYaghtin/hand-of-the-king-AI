@@ -303,39 +303,163 @@ def make_move(cards, move, player):
     # Return the selected card's house
     return selected_card.get_house()
 
-def minimax(cards, MinOrMax, player1 , player2):
-    if len(get_valid_moves(cards)) == 0:
+def evaluate(player1,player2 ,w1 ,w2 ,w3):
+    
+    score1 = 0
+    score2 = 0
+    
+    if (len(player2.get_cards()['Stark']) > 4) or ((len(player2.get_cards()['Stark']) == len(player1.get_cards()['Stark']) == 4) and player2.get_banners()['Stark'] == 1):
+        score2 += (w1+1)
+    elif ((5-(len(player2.get_cards()['Stark'])) == 1) and (5-(len(player1.get_cards()['Stark'])) > 1)):
+        score2 += w2
+    elif len(player2.get_cards()['Stark']) > len(player1.get_cards()['Stark']):
+        score2 += len(player2.get_cards()['Stark']) - len(player1.get_cards()['Stark'])
+    
+    if len(player2.get_cards()['Greyjoy']) > 3:
+        score2 += w1
+    elif ((4-(len(player2.get_cards()['Greyjoy'])) == 1) and (4-(len(player1.get_cards()['Greyjoy'])) > 1)):
+        score2 += w2
+    elif len(player2.get_cards()['Greyjoy']) > len(player1.get_cards()['Greyjoy']):
+        score2 += len(player2.get_cards()['Greyjoy']) - len(player1.get_cards()['Greyjoy'])
+
+    
+    if (len(player2.get_cards()['Lannister']) > 3) or ((len(player2.get_cards()['Lannister']) == len(player1.get_cards()['Lannister']) == 3) and player2.get_banners()['Lannister'] == 1):
+        score2 += w1
+    elif ((4-(len(player2.get_cards()['Lannister'])) == 1) and (4-(len(player1.get_cards()['Lannister'])) > 1)):
+        score2 += w2
+    elif len(player2.get_cards()['Lannister']) > len(player1.get_cards()['Lannister']):
+        score2 += len(player2.get_cards()['Lannister']) - len(player1.get_cards()['Lannister'])
+    
+    if len(player2.get_cards()['Targaryen']) > 2:
+        score2 += w1
+    elif ((3-(len(player2.get_cards()['Targaryen'])) == 1) and (3-(len(player1.get_cards()['Targaryen'])) > 1)):
+        score2 += w2
+    elif len(player2.get_cards()['Targaryen']) > len(player1.get_cards()['Targaryen']):
+        score2 += len(player2.get_cards()['Targaryen']) - len(player1.get_cards()['Targaryen'])
+        
+    if (len(player2.get_cards()['Baratheon']) > 2) or ((len(player2.get_cards()['Baratheon']) == len(player1.get_cards()['Baratheon']) == 2) and player2.get_banners()['Baratheon'] == 1):
+        score2 += w1
+    elif ((3-(len(player2.get_cards()['Baratheon'])) == 1) and (3-(len(player1.get_cards()['Baratheon'])) > 1)):
+        score2 += w2
+    elif len(player2.get_cards()['Baratheon']) > len(player1.get_cards()['Baratheon']):
+        score2 += len(player2.get_cards()['Baratheon']) - len(player1.get_cards()['Baratheon'])
+        
+    if len(player2.get_cards()['Tyrell']) > 1:
+        score2 += w1
+    elif ((2-(len(player2.get_cards()['Tyrell'])) == 1) and (2-(len(player1.get_cards()['Tyrell'])) > 1)):
+        score2 += w2    
+    
+    if (len(player2.get_cards()['Tully']) > 1) or ((len(player2.get_cards()['Tully']) == len(player1.get_cards()['Tully']) == 1) and player2.get_banners()['Tully'] == 1):
+        score2 += w1
+    
+    
+    
+    
+    
+    
+    if (len(player1.get_cards()['Stark']) > 4) or ((len(player1.get_cards()['Stark']) == len(player2.get_cards()['Stark']) == 4) and player1.get_banners()['Stark'] == 1):
+        score1 += (w1+1)
+    elif ((5-(len(player1.get_cards()['Stark'])) == 1) and (5-(len(player2.get_cards()['Stark'])) > 1)):
+        score1 += w2
+    elif len(player1.get_cards()['Stark']) > len(player2.get_cards()['Stark']):
+        score1 += len(player1.get_cards()['Stark']) - len(player2.get_cards()['Stark'])
+    
+    if len(player1.get_cards()['Greyjoy']) > 3:
+        score1 += w1
+    elif ((4-(len(player1.get_cards()['Greyjoy'])) == 1) and (4-(len(player2.get_cards()['Greyjoy'])) > 1)):
+        score1 += w2
+    elif len(player1.get_cards()['Greyjoy']) > len(player2.get_cards()['Greyjoy']):
+        score1 += len(player1.get_cards()['Greyjoy']) - len(player2.get_cards()['Greyjoy'])
+
+    
+    if (len(player1.get_cards()['Lannister']) > 3) or ((len(player1.get_cards()['Lannister']) == len(player2.get_cards()['Lannister']) == 3) and player1.get_banners()['Lannister'] == 1):
+        score1 += w1
+    elif ((4-(len(player1.get_cards()['Lannister'])) == 1) and (4-(len(player2.get_cards()['Lannister'])) > 1)):
+        score1 += w2
+    elif len(player1.get_cards()['Lannister']) > len(player2.get_cards()['Lannister']):
+        score1 += len(player1.get_cards()['Lannister']) - len(player2.get_cards()['Lannister'])
+    
+    if len(player1.get_cards()['Targaryen']) > 2:
+        score1 += w1
+    elif ((3-(len(player1.get_cards()['Targaryen'])) == 1) and (3-(len(player2.get_cards()['Targaryen'])) > 1)):
+        score1 += w2
+    elif len(player1.get_cards()['Targaryen']) > len(player2.get_cards()['Targaryen']):
+        score1 += len(player1.get_cards()['Targaryen']) - len(player2.get_cards()['Targaryen'])
+        
+    if (len(player1.get_cards()['Baratheon']) > 2) or ((len(player1.get_cards()['Baratheon']) == len(player2.get_cards()['Baratheon']) == 2) and player1.get_banners()['Baratheon'] == 1):
+        score1 += w1
+    elif ((3-(len(player1.get_cards()['Baratheon'])) == 1) and (3-(len(player2.get_cards()['Baratheon'])) > 1)):
+        score1 += w2
+    elif len(player1.get_cards()['Baratheon']) > len(player2.get_cards()['Baratheon']):
+        score1 += len(player1.get_cards()['Baratheon']) - len(player2.get_cards()['Baratheon'])
+        
+    if len(player1.get_cards()['Tyrell']) > 1:
+        score1 += w1
+    elif ((2-(len(player1.get_cards()['Tyrell'])) == 1) and (2-(len(player2.get_cards()['Tyrell'])) > 1)):
+        score1 += w2    
+    
+    if (len(player1.get_cards()['Tully']) > 1) or ((len(player1.get_cards()['Tully']) == len(player2.get_cards()['Tully']) == 1) and player1.get_banners()['Tully'] == 1):
+        score1 += w1
+        
+    
+    
+    return score2 - score1
+
+def minimax(cards, MinOrMax, player1 , player2, Depth , MaxDepth, alpha ,beta):
+    if len(get_valid_moves(cards)) == 0 and ((calculate_winner(player1,player2))*2 - 3) == 1:
         #if player 1 won return -1 if player 2 won return 1
-        return (calculate_winner(player1,player2))*2 - 3
+        #return (calculate_winner(player1,player2))*2 - 3
+        return 70
+    elif Depth == MaxDepth:
+        return evaluate(player1,player2,10,6,2)
+        
     
     if MinOrMax:
         MaxValue = -2
-        for move in get_valid_moves(cards):
+        for move in reversed(get_valid_moves(cards)):
             tempCards = copy.deepcopy(cards)
             tempPlayer1 = copy.deepcopy(player1)
             tempPlayer2 = copy.deepcopy(player2)
             selected_house = make_move(cards, move , player2)
             player1_statusi, player2_statusi = set_banners(player1, player2, selected_house, 2)
-            value = minimax(cards, False, player1 , player2)
+            value = minimax(cards, False, player1 , player2 , Depth + 1 , 6, alpha, beta)
             cards = tempCards
             player1 = tempPlayer1
             player2 = tempPlayer2
             MaxValue = max(MaxValue, value)
+            alpha = max(alpha, MaxValue)
+            if beta <= alpha:
+                break
         return MaxValue
     else:
         MinValue = 2
-        for move in get_valid_moves(cards):
+        for move in reversed(get_valid_moves(cards)):
             tempCards = copy.deepcopy(cards)
             tempPlayer1 = copy.deepcopy(player1)
             tempPlayer2 = copy.deepcopy(player2)
             selected_house = make_move(cards, move , player1)
             player1_statusi, player2_statusi = set_banners(player1, player2, selected_house, 1)
-            value = minimax(cards, True, player1 , player2)
+            value = minimax(cards, True, player1, player2, Depth + 1 , 6, alpha, beta)
             cards = tempCards
             player1 = tempPlayer1
             player2 = tempPlayer2
             MinValue = min(MinValue,value)
-        return MinValue    
+            beta = min(beta, MinValue)
+            if beta <= alpha:
+                break
+        return MinValue 
+    
+def map_number(x):
+    """
+    Maps numbers in the range [35, 0] to approximately [3, infinity).
+    """
+    if x <= 0:
+        raise ValueError("Input must be greater than 0 to avoid division by zero.")
+    k = 100  # Adjust scaling factor as needed
+    c = 1    # Offset to avoid division by zero
+    d = 3    # Lower bound for the output range
+    return k / (x + c) + d
+ 
 
 def get_move(cards, player1, player2):
     '''
@@ -351,27 +475,33 @@ def get_move(cards, player1, player2):
     '''
     
     dooghwin = []
+    bestScore = -40
     idonkno = []
     
-    for move in get_valid_moves(cards):
+    for move in reversed(get_valid_moves(cards)):
         tempCards = copy.deepcopy(cards)
         tempPlayer1 = copy.deepcopy(player1)
         tempPlayer2 = copy.deepcopy(player2)
         selected_house = make_move(cards, move , player2)
         player1_statusi, player2_statusi = set_banners(player1, player2, selected_house, 2)
-        score = minimax(cards, False, player1 , player2)
+        Depth = int(map_number(len(cards)))
+        score = minimax(cards, False, player1 , player2, 0 , Depth, -100, 100)
         cards = tempCards
         player1 = tempPlayer1
         player2 = tempPlayer2
-        if score == 1:
+        if score == 40:
             dooghwin.append(move)
             break
         else:
-            idonkno.append(move)
+            if score > bestScore:
+                bestScore = score
+                idonkno.clear()
+                idonkno.append(move)
     if len(dooghwin) != 0:
         return dooghwin[0]
     else:
-        return idonkno[random.randint(0,len(idonkno)-1)]
+        #return idonkno[random.randint(0,len(idonkno)-1)]
+        return idonkno[0]
         
     
     #moves = get_valid_moves(cards)
