@@ -1,6 +1,8 @@
 # 🏆 Game of Thrones: Hand of the King AI Agent  
 *"When you play the game of thrones, you win or you die."*  
 
+![image](https://github.com/user-attachments/assets/b08ecac6-25f7-4c81-821c-c2842ecf5f32)
+
 ## 📖 Overview  
 An AI agent for the *Game of Thrones: Hand of the King* board game, leveraging heuristic algorithms (Minimax, Genetic Algorithms) to strategically control characters, territories, and companion cards. The agent competes to dominate Westeros by outmaneuvering opponents through tactical moves and companion card synergies.
 
